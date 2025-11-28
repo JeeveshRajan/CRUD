@@ -1,6 +1,7 @@
 import pkg from "pg";
 import dotenv from "dotenv";
 dotenv.config();
+
 const { Pool } = pkg;
 
 const pool = new Pool({
@@ -9,6 +10,9 @@ const pool = new Pool({
   database: process.env.DB_NAME,
   password: process.env.DB_PASS,
   port: process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : 5432,
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
 export default pool;
